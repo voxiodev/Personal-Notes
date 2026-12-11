@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+export const STANDALONE_INDEX_HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -21,6 +21,8 @@
       --radius: 16px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
       --shadow-hover: 0 12px 28px -12px rgba(15, 23, 42, 0.14);
+
+      /* 7 Light Pastel Card Surfaces */
       --note-default: #FFFFFF;
       --note-yellow: #FEF9C3;
       --note-mint: #DCFCE7;
@@ -29,6 +31,7 @@
       --note-rose: #FFE4E6;
       --note-peach: #FFEDD5;
     }
+
     html.dark {
       --bg: #0B0F17;
       --surface: #141A26;
@@ -41,6 +44,8 @@
       --danger: #F87171;
       --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 10px 26px -14px rgba(0, 0, 0, 0.55);
       --shadow-hover: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+
+      /* 7 Dark Pastel Card Surfaces */
       --note-default: #141A26;
       --note-yellow: #2B2512;
       --note-mint: #112A21;
@@ -49,6 +54,7 @@
       --note-rose: #301620;
       --note-peach: #302014;
     }
+
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -62,67 +68,331 @@
     }
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
+
+    /* Header */
     .topbar {
-      position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      background: var(--surface-glass); border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: var(--surface-glass);
+      border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1240px; margin: 0 auto; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
-    .brand-mark { width: 30px; height: 30px; border-radius: 10px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; }
-    .search-wrap { flex: 1; max-width: 460px; position: relative; }
-    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
-    .search-input { width: 100%; padding: 10px 14px 10px 38px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 0.9rem; outline: none; }
-    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16); }
-    .actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .search-wrap {
+      flex: 1;
+      max-width: 460px;
+      position: relative;
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font: inherit; font-size: 0.85rem; font-weight: 500; padding: 8px 13px; min-height: 38px;
-      cursor: pointer; white-space: nowrap; transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px 13px;
+      min-height: 38px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
     }
     .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
-    .btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
     .btn-primary:hover { background: var(--accent-hover); border-color: transparent; }
+    .btn-danger { color: var(--danger); }
     .btn-icon { width: 38px; padding: 0; }
-    .auth-shell { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-    .auth-card { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
-    .auth-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--bg); border-radius: 12px; margin: 20px 0; }
-    .auth-tab { border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: 0.82rem; font-weight: 600; padding: 9px 8px; border-radius: 9px; cursor: pointer; }
-    .auth-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+
+    /* Auth Screen */
+    .auth-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg);
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+    .auth-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
-    .field input, .field textarea { width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 0.92rem; outline: none; }
-    .field input:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
-    .alert { font-size: 0.84rem; padding: 10px 12px; border-radius: 10px; margin-bottom: 14px; border: 1px solid var(--border); }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+    .alert {
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
     .alert-error { color: var(--danger); background: rgba(220, 38, 38, 0.08); }
     .alert-success { color: #16A34A; background: rgba(22, 163, 74, 0.09); }
-    .main { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
-    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px; }
-    .color-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .color-dot { width: 24px; height: 24px; border-radius: 999px; border: 2px solid var(--border); cursor: pointer; transition: transform 150ms ease, box-shadow 150ms ease; }
+
+    /* Workspace Main */
+    .main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .color-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
     .color-dot:hover { transform: scale(1.12); }
-    .color-dot.active { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
-    .composer { max-width: 680px; margin: 0 auto 32px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); padding: 16px 18px; transition: background-color 180ms ease; }
-    .composer input, .composer textarea { width: 100%; border: 0; background: transparent; color: var(--text); font: inherit; outline: none; resize: none; }
+    .color-dot.active {
+      box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+    }
+
+    /* Quick Composer */
+    .composer {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+      transition: background-color 180ms ease;
+    }
+    .composer input, .composer textarea {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+      resize: none;
+    }
     .composer-title { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
     .composer-body { font-size: 0.92rem; line-height: 1.55; min-height: 64px; }
-    .composer-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .section-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin: 0 0 14px; }
-    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; margin-bottom: 32px; }
-    .note-card { border-radius: var(--radius); border: 1px solid var(--border); padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease; }
+    .composer-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Notes Grid */
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .note-card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
+    }
     .note-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-    .note-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .note-title { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.35; word-break: break-word; }
-    .note-content { margin: 0; font-size: 0.9rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: var(--text); opacity: 0.9; flex: 1; }
-    .note-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--text-muted); }
+    .note-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .note-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .note-content {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+      opacity: 0.9;
+      flex: 1;
+    }
+    .note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
     .note-actions { display: flex; align-items: center; gap: 4px; }
-    .icon-btn { width: 32px; height: 32px; border-radius: 9px; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; display: grid; place-items: center; }
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
     .icon-btn:hover { background: rgba(100, 116, 139, 0.14); color: var(--text); }
     .icon-btn.pinned { color: var(--accent); }
+
+    /* Note Colors */
     .bg-default { background: var(--note-default); }
     .bg-yellow { background: var(--note-yellow); }
     .bg-mint { background: var(--note-mint); }
@@ -130,33 +400,82 @@
     .bg-lavender { background: var(--note-lavender); }
     .bg-rose { background: var(--note-rose); }
     .bg-peach { background: var(--note-peach); }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .modal { width: 100%; max-width: 540px; max-height: 85vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.35); }
-    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 70; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 0.85rem; font-weight: 500; box-shadow: var(--shadow-hover); }
-    .empty-state { text-align: center; padding: 56px 20px; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--text-muted); }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.35);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-hover);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
     @media (max-width: 720px) {
       .topbar-inner { flex-wrap: wrap; padding: 10px 14px; gap: 10px; }
       .search-wrap { order: 3; flex-basis: 100%; max-width: none; }
+      .btn-label { display: none; }
       .main { padding: 16px 14px 48px; }
     }
   </style>
 </head>
 <body>
+  <!-- AUTH VIEW -->
   <section id="authView" class="auth-shell">
     <div class="auth-card">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <div class="brand"><div class="brand-mark">F</div><span>Folio Notes</span></div>
+        <div class="brand">
+          <div class="brand-mark">F</div>
+          <span>Folio Notes</span>
+        </div>
         <button id="authThemeBtn" class="btn btn-icon" type="button" aria-label="Toggle color theme">◐</button>
       </div>
       <p style="margin:10px 0 0;font-size:0.88rem;color:var(--text-muted);line-height:1.5;">
         Multi-user cloud notes backed by Google Sheets with append-only version history.
       </p>
+
       <div class="auth-tabs" role="tablist">
         <button class="auth-tab active" data-tab="login" type="button">Log In</button>
         <button class="auth-tab" data-tab="signup" type="button">Sign Up</button>
         <button class="auth-tab" data-tab="reset" type="button">Reset</button>
       </div>
+
       <div id="authAlert" class="alert hidden"></div>
+
       <form id="authForm">
         <div id="nameGroup" class="field hidden">
           <label for="authName">Full Name</label>
@@ -174,22 +493,33 @@
           <label for="authRecovery">Secret Recovery Word</label>
           <input id="authRecovery" type="text" placeholder="Used to reset your password" autocomplete="off" />
         </div>
-        <button id="authSubmitBtn" class="btn btn-primary" type="submit" style="width:100%;margin-top:6px;">Log In</button>
+        <button id="authSubmitBtn" class="btn btn-primary" type="submit" style="width:100%;margin-top:6px;">
+          Log In
+        </button>
       </form>
     </div>
   </section>
 
+  <!-- WORKSPACE VIEW -->
   <div id="appView" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand"><div class="brand-mark">F</div><span>Folio Notes</span></div>
+        <div class="brand">
+          <div class="brand-mark">F</div>
+          <span>Folio Notes</span>
+        </div>
+
         <div class="search-wrap">
           <span class="search-icon" aria-hidden="true">⌕</span>
           <input id="searchInput" class="search-input" type="search" placeholder="Search notes by title or content..." aria-label="Search notes" />
         </div>
+
         <div class="actions">
           <button id="themeBtn" class="btn btn-icon" type="button" aria-label="Toggle color theme" title="Toggle theme">◐</button>
-          <button id="trashBtn" class="btn" type="button" aria-label="Open trash"><span>Trash</span><span id="trashCount" class="mono">0</span></button>
+          <button id="trashBtn" class="btn" type="button" aria-label="Open trash">
+            <span>Trash</span>
+            <span id="trashCount" class="mono">0</span>
+          </button>
           <button id="exportBtn" class="btn" type="button">Export Notes</button>
           <button id="logoutBtn" class="btn" type="button">Log Out</button>
         </div>
@@ -206,6 +536,7 @@
         <div id="colorFilterBar" class="color-filters" aria-label="Filter by color"></div>
       </div>
 
+      <!-- Quick Note Composer -->
       <form id="composerForm" class="composer bg-default">
         <input id="composerTitle" class="composer-title" type="text" placeholder="Title" />
         <textarea id="composerContent" class="composer-body" placeholder="Take a note..."></textarea>
@@ -218,11 +549,13 @@
         </div>
       </form>
 
+      <!-- Pinned Section -->
       <section id="pinnedSection" class="hidden">
         <h2 class="section-label">Pinned</h2>
         <div id="pinnedGrid" class="notes-grid"></div>
       </section>
 
+      <!-- Others Section -->
       <section id="othersSection">
         <h2 id="othersHeading" class="section-label">Notes</h2>
         <div id="othersGrid" class="notes-grid"></div>
@@ -235,14 +568,21 @@
     </main>
   </div>
 
+  <!-- EDIT MODAL -->
   <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
     <form id="editForm" class="modal bg-default">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
         <h3 id="editModalTitle" style="margin:0;font-size:1rem;">Edit Note</h3>
         <button id="closeEditBtn" class="icon-btn" type="button" aria-label="Close editor">✕</button>
       </div>
-      <div class="field"><label for="editTitle">Title</label><input id="editTitle" type="text" /></div>
-      <div class="field"><label for="editContent">Content</label><textarea id="editContent" rows="6"></textarea></div>
+      <div class="field">
+        <label for="editTitle">Title</label>
+        <input id="editTitle" type="text" />
+      </div>
+      <div class="field">
+        <label for="editContent">Content</label>
+        <textarea id="editContent" rows="6"></textarea>
+      </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;">
         <div id="editColors" class="color-filters"></div>
         <div style="display:flex;gap:8px;">
@@ -253,6 +593,7 @@
     </form>
   </div>
 
+  <!-- TRASH MODAL -->
   <div id="trashModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="trashModalTitle">
     <div class="modal">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
@@ -263,6 +604,7 @@
     </div>
   </div>
 
+  <!-- DELETE CONFIRM MODAL -->
   <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="modal" style="max-width:400px;">
       <h3 id="confirmTitle" style="margin:0 0 8px;font-size:1rem;">Move note to Trash?</h3>
@@ -279,7 +621,10 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script>
-    const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+    // =========================================================================
+    // CONFIGURATION — Paste your deployed Google Apps Script Web App URL here
+    // =========================================================================
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzLYgPe-NrhQzLQZQcSdoisHYhmVKQIiO6yLhX2UUJx-G-nEqxYLCxw1Afvu3ETbFL1/exec';
 
     const COLORS = [
       { key: 'default', label: 'Default White', swatch: '#FFFFFF' },
@@ -307,6 +652,7 @@
 
     const $ = (id) => document.getElementById(id);
 
+    // SHA-256 via Web Crypto API
     async function sha256(str) {
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str)));
       return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -339,6 +685,7 @@
       }
       const res = await fetch(SCRIPT_URL, {
         method: 'POST',
+        redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload),
       });
@@ -352,7 +699,7 @@
         const url = new URL(SCRIPT_URL);
         url.searchParams.set('userId', state.session.userId);
         url.searchParams.set('includeTrash', 'true');
-        const res = await fetch(url.toString());
+        const res = await fetch(url.toString(), { redirect: 'follow' });
         const data = await res.json();
         if (!data.success) throw new Error(data.error || 'Sync error');
         state.notes = data.notes || [];
@@ -452,7 +799,12 @@
       pinBtn.setAttribute('aria-label', (note.IsPinned ? 'Unpin ' : 'Pin ') + (note.Title || 'note'));
       pinBtn.textContent = note.IsPinned ? '★' : '☆';
       pinBtn.addEventListener('click', async () => {
-        await apiPost({ action: 'update', userId: state.session.userId, noteId: note.NoteID, isPinned: !note.IsPinned });
+        await apiPost({
+          action: 'update',
+          userId: state.session.userId,
+          noteId: note.NoteID,
+          isPinned: !note.IsPinned,
+        });
         syncFromCloud();
       });
 
@@ -479,7 +831,7 @@
       copyBtn.setAttribute('aria-label', 'Copy ' + (note.Title || 'note'));
       copyBtn.textContent = '⧉';
       copyBtn.addEventListener('click', async () => {
-        await navigator.clipboard.writeText((note.Title ? note.Title + '\n\n' : '') + note.Content);
+        await navigator.clipboard.writeText((note.Title ? note.Title + '\\n\\n' : '') + note.Content);
         showToast('Note copied to clipboard');
       });
 
@@ -580,6 +932,7 @@
       });
     }
 
+    // Boot & Event Wiring
     initTheme();
     document.querySelectorAll('.auth-tab').forEach((btn) =>
       btn.addEventListener('click', () => setAuthTab(btn.dataset.tab))
@@ -595,7 +948,13 @@
 
         if (state.mode === 'signup') {
           const recoveryHash = await sha256(recovery);
-          const res = await apiPost({ action: 'signup', name: $('authName').value.trim(), email, passwordHash, recoveryHash });
+          const res = await apiPost({
+            action: 'signup',
+            name: $('authName').value.trim(),
+            email,
+            passwordHash,
+            recoveryHash,
+          });
           if (!res.success) return showAuthAlert(res.error || 'Sign up failed', false);
           enterWorkspace({ userId: res.userId, name: res.name, email });
         } else if (state.mode === 'login') {
@@ -604,7 +963,12 @@
           enterWorkspace({ userId: res.userId, name: res.name, email });
         } else {
           const recoveryHash = await sha256(recovery);
-          const res = await apiPost({ action: 'resetPassword', email, recoveryHash, newPasswordHash: passwordHash });
+          const res = await apiPost({
+            action: 'resetPassword',
+            email,
+            recoveryHash,
+            newPasswordHash: passwordHash,
+          });
           if (!res.success) return showAuthAlert(res.error || 'Reset failed', false);
           setAuthTab('login');
           showAuthAlert(res.message || 'Password reset. Please log in.', true);
@@ -642,7 +1006,14 @@
       const title = $('composerTitle').value.trim();
       const content = $('composerContent').value.trim();
       if (!title && !content) return showToast('Enter a title or note content');
-      await apiPost({ action: 'create', userId: state.session.userId, title, content, color: state.composerColor, isPinned: state.composerPinned });
+      await apiPost({
+        action: 'create',
+        userId: state.session.userId,
+        title,
+        content,
+        color: state.composerColor,
+        isPinned: state.composerPinned,
+      });
       $('composerTitle').value = '';
       $('composerContent').value = '';
       state.composerColor = 'default';
@@ -661,7 +1032,14 @@
 
     $('editForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      await apiPost({ action: 'update', userId: state.session.userId, noteId: state.editingId, title: $('editTitle').value.trim(), content: $('editContent').value.trim(), color: state.editColor });
+      await apiPost({
+        action: 'update',
+        userId: state.session.userId,
+        noteId: state.editingId,
+        title: $('editTitle').value.trim(),
+        content: $('editContent').value.trim(),
+        color: state.editColor,
+      });
       $('editModal').classList.add('hidden');
       showToast('Note updated');
       syncFromCloud();
@@ -705,6 +1083,7 @@
       $('authView').classList.remove('hidden');
     });
 
+    // Auto-resume saved session
     try {
       const saved = JSON.parse(localStorage.getItem('folio_session') || 'null');
       if (saved && saved.userId) enterWorkspace(saved);
@@ -712,3 +1091,4 @@
   </script>
 </body>
 </html>
+`;
